@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Charte SaytuMbay — couleurs et polices officielles */
+@theme {
+  --color-foret: #0f5a44;
+  --color-sable: #f4efe6;
+  --color-nuit: #0b2e24;
+  --color-signal: #ef6a22;
+  --color-pierre: #d9d2c5;
+  --color-ardoise: #5b6660;
+  --color-normal: #2e9e63;
+  --color-critique: #c8371d;
+  --color-encre: #3b4a43;
+  --color-lin: #e8e1d4;
+
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-sable);
+    color: var(--color-nuit);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a {
+    color: var(--color-foret);
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-nuit);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: color-mix(in srgb, var(--color-nuit) 40%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  button,
+  a,
+  input,
+  textarea {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+  button:active,
+  .btn:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility kicker {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@utility wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Parallaxe souris : --mx / --my sont posés sur <html> par <MouseParallax/> */
+.parallax {
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition:
+    translate 0.8s var(--ease-brand),
+    filter 0.4s ease;
+}
+.parallax:hover {
+  filter: brightness(1.06) saturate(1.08);
+}
+
+/* Défilement infini du bandeau des étapes */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-signal) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee,
+  .pulse-dot {
+    animation: none;
+  }
+  .parallax {
+    translate: none;
+    transition: none;
+  }
+  button,
+  a,
+  input,
+  textarea {
+    transition: none;
+  }
+}
