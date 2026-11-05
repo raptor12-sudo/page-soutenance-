@@ -84,7 +84,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dict }) {
     >
       <div className="wrap flex items-center gap-4 py-3">
         <Link href={href(locale, "accueil")} className="flex flex-none" aria-label="saytumbay — accueil">
-          <Image src="/assets/logo/saytumbay-horizontale-vert.png" alt="saytumbay" width={124} height={24} priority className="h-auto w-[124px]" />
+          <Image src="/assets/logo/saytumbay-horizontale-vert.webp" alt="saytumbay" width={124} height={24} priority className="h-auto w-[124px]" />
         </Link>
 
         <nav aria-label="Navigation principale" className="no-scrollbar ml-auto hidden min-w-0 items-center overflow-x-auto lg:flex">

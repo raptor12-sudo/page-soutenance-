@@ -15,7 +15,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dict }) {
       <div className="wrap flex flex-col gap-14 pt-[clamp(56px,7vw,96px)] pb-7">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] items-start gap-x-8 gap-y-10">
           <div className="flex min-w-[min(100%,280px)] flex-col gap-[18px] sm:col-span-2">
-            <Image src="/assets/logo/saytumbay-empilee-vert.png" alt="saytumbay" width={150} height={99} className="my-1.5 h-auto w-[150px]" />
+            <Image src="/assets/logo/saytumbay-empilee-vert.webp" alt="saytumbay" width={150} height={99} className="my-1.5 h-auto w-[150px]" />
             <p className="m-0 max-w-[360px] text-xl leading-[1.35] font-semibold text-pretty">{t.sig}</p>
             <ButtonLink href={href(locale, "contact")} variant="foret" size="md" className="self-start">
               {t.cta} →

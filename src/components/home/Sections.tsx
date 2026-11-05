@@ -34,7 +34,7 @@ export function Meaning({ t }: { t: Dict }) {
     <section className="border-b border-pierre bg-sable">
       <Reveal className="wrap flex flex-wrap items-center gap-x-8 gap-y-[14px] py-[clamp(24px,3vw,36px)]">
         <div className="flex min-w-0 flex-wrap items-center gap-4">
-          <Image src="/assets/logo/saytumbay-symbole.png" alt="" width={56} height={56} className="h-auto w-14" />
+          <Image src="/assets/logo/saytumbay-symbole.webp" alt="" width={56} height={56} className="h-auto w-14" />
           <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-[clamp(30px,3.4vw,48px)] leading-none font-bold tracking-[-0.02em] text-foret">saytu</span>
             <span className="font-mono text-[13px] text-ardoise">{t.mf1}</span>

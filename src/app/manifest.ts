@@ -9,6 +9,6 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#F4EFE6",
     theme_color: "#0F5A44",
-    icons: [{ src: "/assets/logo/saytumbay-icone-app.png", sizes: "512x512", type: "image/png" }],
+    icons: [{ src: "/assets/logo/saytumbay-icone-app.png", sizes: "192x192", type: "image/png" }],
   };
 }
