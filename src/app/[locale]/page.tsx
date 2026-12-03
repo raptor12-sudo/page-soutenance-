@@ -1,4 +1,4 @@
-import { Band } from "@/components/Band";
+import { ContactSection } from "@/components/home/ContactSection";
 import { Hero } from "@/components/home/Hero";
 import { ForWho, How, Meaning, Problem, StepsMarquee } from "@/components/home/Sections";
 import type { Locale } from "@/i18n/config";
@@ -22,7 +22,7 @@ export default async function Home({ params }: P) {
       <Problem t={t} />
       <How locale={locale} t={t} />
       <ForWho t={t} />
-      <Band locale={locale} t={t} />
+      <ContactSection locale={locale} t={t} />
     </>
   );
 }
