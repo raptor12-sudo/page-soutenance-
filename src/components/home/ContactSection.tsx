@@ -4,13 +4,14 @@ import type { Dict } from "@/i18n/dictionaries";
 import { contact } from "@/lib/content";
 import { ContactForm } from "../ContactForm";
 import { Reveal } from "../motion";
+import { Scrub } from "../scrub";
 import { SectionHead } from "../ui";
 
 /** Formulaire « Devenir partenaire » en bas de l'accueil (même formulaire que la page Contact). */
 export function ContactSection({ locale, t }: { locale: Locale; t: Dict }) {
   return (
     <section id="formulaire" className="relative scroll-mt-24 overflow-hidden bg-foret text-sable">
-      <div aria-hidden className="absolute -bottom-[22vw] -left-[14vw] size-[36vw] rounded-full border-[3px] border-sable opacity-40" />
+      <Scrub scale={[0.7, 1.25]} y={[80, -40]} className="pointer-events-none absolute -bottom-[22vw] -left-[14vw] size-[36vw] rounded-full border-[3px] border-sable opacity-40" />
       <div className="wrap relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-14 py-[clamp(64px,8vw,110px)]">
         <div className="flex flex-col gap-5">
           <SectionHead kicker={t.ctK} title={t.ctT} kickerClass="text-signal" titleClass="text-[clamp(32px,4vw,56px)] leading-[1.05]" />

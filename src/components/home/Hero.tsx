@@ -3,33 +3,36 @@ import type { Dict } from "@/i18n/dictionaries";
 import { photos } from "@/lib/content";
 import { Reveal } from "../motion";
 import { Photo } from "../Photo";
+import { Scrub } from "../scrub";
 import { ButtonLink, Dot } from "../ui";
 
 export function Hero({ locale, t }: { locale: Locale; t: Dict }) {
   return (
     <section className="relative m-2 flex min-h-[min(88vh,860px)] flex-col overflow-hidden rounded-[24px] bg-foret text-sable sm:m-4 sm:rounded-[32px] md:flex-row md:items-center">
       {/* Disque-terre : photo en cercle + contour + pastille capteur (charte : « contour géant coupé par le bord ») */}
-      <div
-        aria-hidden={false}
-        className="pointer-events-none absolute top-auto -right-[34vw] -bottom-[38vw] aspect-square w-[108vw] md:top-1/2 md:-right-[22vw] md:bottom-auto md:w-[min(64vw,940px)] md:-translate-y-1/2"
-      >
+      <div className="pointer-events-none absolute top-auto -right-[34vw] -bottom-[38vw] aspect-square w-[108vw] md:top-1/2 md:-right-[22vw] md:bottom-auto md:w-[min(64vw,940px)] md:-translate-y-1/2">
+        <Scrub offset={["start start", "end start"]} y={[0, 120]} scale={[1, 1.12]} rotate={[0, 10]} className="absolute inset-0">
         <div className="absolute -inset-[5%] rounded-full border-[5px] border-sable" />
         <div className="pointer-events-auto absolute inset-0">
           <Photo photo={photos.hero} alt="Agricultrice au champ" round priority sizes="(max-width: 768px) 100vw, 64vw" />
         </div>
         <span className="pulse-dot absolute top-[8%] left-[6%] aspect-square w-[9%] rounded-full bg-signal" />
+        </Scrub>
       </div>
       {/* Orbite inclinée à 16° */}
-      <Reveal
-        kind="up"
-        delay={0.4}
-        className="pointer-events-none absolute top-[18%] left-[46vw] hidden h-[22vw] w-[80vw] -rotate-[16deg] rounded-full border-2 border-signal md:block"
+      <Scrub
+        offset={["start start", "end start"]}
+        rotate={[0, 14]}
+        y={[0, 90]}
+        className="pointer-events-none absolute top-[18%] left-[46vw] hidden h-[22vw] w-[80vw] md:block"
       >
-        <span />
-      </Reveal>
+        <Reveal kind="up" delay={0.4} className="h-full w-full -rotate-[16deg] rounded-full border-2 border-signal">
+          <span />
+        </Reveal>
+      </Scrub>
 
       <div className="wrap pointer-events-none relative pt-[clamp(56px,8vw,110px)] pb-[min(78vw,520px)] md:py-[clamp(64px,8vw,110px)]">
-        <div className="pointer-events-auto flex max-w-[520px] flex-col gap-[26px] md:max-w-[min(520px,42vw)] md:min-w-[min(100%,320px)]">
+        <Scrub offset={["start start", "end start"]} y={[0, -90]} opacity={[1, 0.15]} className="pointer-events-auto flex max-w-[520px] flex-col gap-[26px] md:max-w-[min(520px,42vw)] md:min-w-[min(100%,320px)]">
           <Reveal className="flex items-center gap-3 kicker">
             <Dot />
             {t.heroK}
@@ -46,7 +49,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dict }) {
               {t.heroC2}
             </ButtonLink>
           </Reveal>
-        </div>
+        </Scrub>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { Band } from "@/components/Band";
 import { Reveal } from "@/components/motion";
+import { Scrub } from "@/components/scrub";
 import { Photo } from "@/components/Photo";
 import { ButtonLink, SectionHead } from "@/components/ui";
 import { href, type Locale } from "@/i18n/config";
@@ -32,7 +33,9 @@ export default async function Projets({ params }: P) {
             className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-[clamp(24px,4vw,56px)] border-t border-nuit/15 py-[clamp(28px,4vw,48px)]"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-lin">
-              <Photo photo={{ src: p.img }} alt={p.t} sizes="(max-width: 900px) 100vw, 600px" />
+              <Scrub y={[-40, 40]} scale={[1.14, 1.14]} className="absolute inset-0">
+                <Photo photo={{ src: p.img }} alt={p.t} sizes="(max-width: 900px) 100vw, 600px" />
+              </Scrub>
             </div>
             <div className="flex min-w-0 flex-col gap-[14px]">
               <Reveal className="flex flex-wrap items-center gap-[14px]">

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { href, locales, navKeys, routes, type Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
+import { ScrollProgress } from "./scrub";
 
 /** Remplace le segment de langue dans le chemin courant. */
 const swapLocale = (path: string, to: Locale) => {
@@ -125,6 +126,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dict }) {
         </div>
       </div>
 
+      <ScrollProgress />
       <AnimatePresence>
         {open && (
           <motion.div

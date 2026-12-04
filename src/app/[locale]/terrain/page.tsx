@@ -1,6 +1,7 @@
 import { Band } from "@/components/Band";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Photo } from "@/components/Photo";
+import { Scrub } from "@/components/scrub";
 import { PageHero, SectionHead } from "@/components/ui";
 import type { Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
@@ -29,9 +30,9 @@ export default async function Terrain({ params }: P) {
 
       <section className="wrap grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4 pb-[clamp(56px,7vw,100px)]">
         {photos.terrain.map((p, i) => (
-          <div key={p.src} className="relative aspect-[4/5]">
+          <Scrub key={p.src} y={[[40, -40], [90, -90], [20, -20]][i] as [number, number]} className="relative aspect-[4/5]">
             <Photo photo={p} alt={t.terPh[i]} sizes="(max-width: 768px) 100vw, 33vw" />
-          </div>
+          </Scrub>
         ))}
       </section>
 
