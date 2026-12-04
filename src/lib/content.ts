@@ -41,7 +41,19 @@ export const footerCredits: Credit[] = [
 export const unsplashProfile = (handle: string) =>
   `https://unsplash.com/@${handle}?utm_source=saytumbay&utm_medium=referral`;
 
-export const team = ["Tidiane Sow", "Ibrahima", "Abdou Aziz Kandji"];
+export const team = [
+  { name: "Tidiane Sow", role: "CEO" },
+  { name: "Ibrahima Fall", role: "CTO" },
+  { name: "Abdou Aziz Kandji", role: "CPO" },
+];
+
+/** Publication scientifique (notice HAL). */
+export const publication = {
+  title: "SaytuMbay : Une Plateforme IoT-IA pour l'Agriculture de Précision au Sénégal",
+  venue: "COC'2026 · Université Iba Der Thiam de Thiès",
+  halId: "hal-05571878v1",
+  url: "https://hal.science/hal-05571878v1",
+};
 
 export const contact = {
   email: "contact@saytumbay.com",

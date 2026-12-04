@@ -13,7 +13,7 @@ import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/motion";
 import { htmlLang, isLocale, locales, siteUrl } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
-import { contact, socials } from "@/lib/content";
+import { contact, socials, team } from "@/lib/content";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
@@ -48,7 +48,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     email: contact.email,
     telephone: contact.phone,
     address: { "@type": "PostalAddress", addressLocality: "Dakar", addressCountry: "SN" },
-    founder: ["Tidiane Sow", "Ibrahima", "Abdou Aziz Kandji"].map((name) => ({ "@type": "Person", name })),
+    founder: team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role })),
     sameAs: socials.map((s) => s.href),
   };
 

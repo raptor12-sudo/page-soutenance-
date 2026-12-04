@@ -16,7 +16,7 @@ const fr: Legal = {
       p: [
         "Le site saytumbay.com est édité par SaytuMbay, startup sénégalaise de solutions IoT pour l'agriculture.",
         ["Siège : Dakar, Sénégal", "Téléphone : +221 77 088 94 08", "E-mail : contact@saytumbay.com"],
-        "Directeur de la publication : Tidiane Sow, cofondateur.",
+        "Directeur de la publication : Tidiane Sow, CEO et cofondateur.",
       ],
     },
     {
@@ -80,7 +80,7 @@ const en: Legal = {
       p: [
         "saytumbay.com is published by SaytuMbay, a Senegalese startup building IoT solutions for agriculture.",
         ["Head office: Dakar, Senegal", "Phone: +221 77 088 94 08", "Email: contact@saytumbay.com"],
-        "Publication director: Tidiane Sow, co-founder.",
+        "Publication director: Tidiane Sow, CEO and co-founder.",
       ],
     },
     { id: "hebergeur", h: "2. Hosting", p: ["The site is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA — vercel.com."] },
