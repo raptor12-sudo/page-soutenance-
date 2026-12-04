@@ -13,15 +13,17 @@ Site vitrine de **SaytuMbay**, des solutions IoT pour l'agriculture, basé à Da
 
 ---
 
+> Source des informations sur l'activité : le **pitch deck SaytuMbay** (AgriTech intégrée, de l'étude à la maintenance, revenus par projet, prototype ESP32 testé, équipe de trois).
+
 ## 1. Plan du site
 
 Chaque page existe en 3 langues : `/fr/…`, `/en/…` et `/wo/…`. Une adresse sans langue, comme `saytumbay.com/projets`, redirige vers la langue du navigateur (français par défaut).
 
 | Page | Adresse | Contenu |
 |---|---|---|
-| Accueil | `/fr` | Hero (photo en cercle, orbite), bandeau défilant « Capter · Transmettre · Alerter · Prouver », signification « saytu + mbay », le problème (photo et relevés d'exemple), comment ça marche (section épinglée en 4 étapes), pour qui (cartes empilées à la verticale), formulaire de contact |
-| Solution | `/fr/solution` | Les 4 étapes en détail, la plateforme **AgriSens** (capteurs ESP32, passerelle, Wi-Fi / GSM / LoRa, tableau de bord) et le cas d'usage « irrigation pilotée depuis le téléphone » |
-| Terrain | `/fr/terrain` | Statut « en construction », photos de terrain, actualités |
+| Accueil | `/fr` | Hero (photo en cercle, orbite), bandeau défilant « Capter · Transmettre · Alerter · Prouver », signification « saytu + mbay », le problème (photo et relevés d'exemple), comment ça marche (section épinglée en 4 étapes), **service AgriSens** (6 étapes, de l'étude à la maintenance), pour qui (cartes empilées à la verticale, institutions agricoles en priorité), formulaire de contact |
+| Solution | `/fr/solution` | Les 4 étapes en détail, **AgriSens présenté comme un service** (6 étapes et la technologie utilisée : ESP32, Raspberry Pi, Wi-Fi / GSM / LoRa), le cas d'usage « irrigation pilotée depuis le téléphone », et « Travailler ensemble » (prestation, vente, contrat, suivi) |
+| Terrain | `/fr/terrain` | Prototype ESP32 testé sur le terrain, premier pilote en préparation, photos, actualités |
 | Projets | `/fr/projets` | 3 solutions déployables en pilote (kit de stockage connecté, stockage d'oignons, irrigation connectée et solaire), et le bouton « Proposer un site pilote » |
 | À propos | `/fr/a-propos` | Présentation, cofondateurs (Tidiane Sow, CEO · Ibrahima Fall, CTO · Abdou Aziz Kandji, CPO) et publication HAL `hal-05571878v1` (COC'2026, Université Iba Der Thiam de Thiès) |
 | Contact | `/fr/contact` | Formulaire « Devenir partenaire » et partenaires (Africonnect+, et Tau Ndaw Yi, l'incubateur de l'UCAD où SaytuMbay est incubé) |

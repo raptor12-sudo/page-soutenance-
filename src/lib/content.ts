@@ -10,10 +10,10 @@ export const photos = {
   hero: { src: unsplash("1509099381441-ea3c0cf98b94"), credit: { name: "Annie Spratt", handle: "anniespratt" } },
   recolte: { src: "/assets/photos/oignons-frais.webp" },
   pourQui: [
-    { src: unsplash("1741874299706-2b8e16839aaa", 1200), credit: { name: "Richard Nyoni", handle: "richard_nyoni" } },
-    { src: unsplash("1761634373241-5abcfcaa0c39", 1200), credit: { name: "alexandr Kornienko", handle: "alenkadr" } },
-    { src: unsplash("1509100194014-d49809396daa", 1200), credit: { name: "Annie Spratt", handle: "anniespratt" } },
     { src: unsplash("1761839257144-297ce252742e", 1200), credit: { name: "Land O'Lakes, Inc.", handle: "landolakesinc" } },
+    { src: unsplash("1761634373241-5abcfcaa0c39", 1200), credit: { name: "alexandr Kornienko", handle: "alenkadr" } },
+    { src: unsplash("1741874299706-2b8e16839aaa", 1200), credit: { name: "Richard Nyoni", handle: "richard_nyoni" } },
+    { src: unsplash("1509100194014-d49809396daa", 1200), credit: { name: "Annie Spratt", handle: "anniespratt" } },
   ],
   terrain: [
     { src: "/assets/photos/irrigation-solaire.webp" },
@@ -42,9 +42,9 @@ export const unsplashProfile = (handle: string) =>
   `https://unsplash.com/@${handle}?utm_source=saytumbay&utm_medium=referral`;
 
 export const team = [
-  { name: "Tidiane Sow", role: "CEO" },
-  { name: "Ibrahima Fall", role: "CTO" },
-  { name: "Abdou Aziz Kandji", role: "CPO" },
+  { name: "Tidiane Sow", role: "CEO", eng: true },
+  { name: "Ibrahima Fall", role: "CTO", eng: true },
+  { name: "Abdou Aziz Kandji", role: "CPO", eng: false },
 ];
 
 /** Publication scientifique (notice HAL). */

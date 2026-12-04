@@ -32,6 +32,7 @@ export default async function About({ params }: P) {
               <span className="font-mono text-[13px] font-medium text-foret">
                 {m.role} · {t.role}
               </span>
+              {m.eng && <span className="text-[15px] text-ardoise">{t.engT}</span>}
             </StaggerItem>
           ))}
         </Stagger>

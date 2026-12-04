@@ -5,7 +5,7 @@ import { photos } from "@/lib/content";
 import { Reveal, Stagger, StaggerItem } from "../motion";
 import { Photo } from "../Photo";
 import { ForWhoStack, HowScrub, Scrub } from "../scrub";
-import { Dot, SectionHead } from "../ui";
+import { ButtonLink, Dot, SectionHead } from "../ui";
 
 /** Bandeau défilant : Capter · Transmettre · Alerter · Prouver */
 export function StepsMarquee({ t }: { t: Dict }) {
@@ -140,5 +140,42 @@ export function ForWho({ t }: { t: Dict }) {
       title={t.forT}
       items={t.forL.map((f, i) => ({ ...f, photo: photos.pourQui[i], alt: t.forPh[i] }))}
     />
+  );
+}
+
+/** AgriSens, présenté comme un service : 6 étapes de l'étude à la maintenance. */
+export function AgriSensService({ locale, t }: { locale: Locale; t: Dict }) {
+  return (
+    <section className="relative overflow-hidden bg-foret text-sable">
+      <Scrub rotate={[-8, 8]} scale={[0.9, 1.1]} className="pointer-events-none absolute -top-[12vw] -right-[14vw] size-[44vw] rounded-full border-[3px] border-sable/40">
+        <span />
+      </Scrub>
+      <div className="wrap relative flex flex-col gap-12 py-[clamp(64px,8vw,110px)]">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <div className="flex max-w-[680px] flex-col gap-5">
+            <SectionHead kicker={t.agK} title={t.agT} kickerClass="text-signal" />
+            <Reveal as="p" delay={0.2} className="m-0 text-[17px] leading-[1.6] text-pretty text-sable/85">
+              {t.agX}
+            </Reveal>
+          </div>
+          <Reveal delay={0.3}>
+            <ButtonLink href={`${href(locale, "solution")}#agrisens`}>{t.agCta} →</ButtonLink>
+          </Reveal>
+        </div>
+        <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-0.5 bg-sable/20" step={0.08}>
+          {t.agL.map((a, i) => (
+            <StaggerItem key={a.k} className="flex flex-col gap-3 bg-foret p-6">
+              <div className="flex items-center gap-3">
+                <span className="flex size-9 items-center justify-center rounded-full border-[1.5px] border-sable font-mono text-xs">0{i + 1}</span>
+                <span className="h-px flex-1 bg-sable/25" />
+                {i === t.agL.length - 1 && <Dot />}
+              </div>
+              <h3 className="m-0 text-[15px] font-bold tracking-[0.06em]">{a.k}</h3>
+              <p className="m-0 text-[15px] leading-[1.55] text-pretty text-sable/80">{a.v}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </div>
+    </section>
   );
 }

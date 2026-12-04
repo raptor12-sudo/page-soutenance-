@@ -47,7 +47,7 @@ export default async function Solution({ params }: P) {
       </section>
 
       {/* AgriSens : la plateforme */}
-      <section className="relative overflow-hidden bg-nuit text-sable">
+      <section id="agrisens" className="relative scroll-mt-20 overflow-hidden bg-nuit text-sable">
         <Scrub rotate={[-6, 10]} y={[60, -60]} className="pointer-events-none absolute top-[10%] -right-[20vw] h-[26vw] w-[70vw]">
           <div aria-hidden className="h-full w-full -rotate-[16deg] rounded-full border-2 border-signal" />
         </Scrub>
@@ -57,15 +57,18 @@ export default async function Solution({ params }: P) {
             <Reveal as="p" delay={0.2} className="m-0 max-w-[520px] text-[17px] leading-[1.6] text-pretty text-sable/85">
               {t.agX}
             </Reveal>
+            <Reveal as="p" delay={0.3} className="m-0 max-w-[520px] border-l-2 border-signal pl-4 font-mono text-[13px] leading-[1.6] text-sable/70">
+              {t.agTech}
+            </Reveal>
           </div>
           <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-0.5 self-start bg-sable/15">
             {t.agL.map((a, i) => (
               <StaggerItem key={a.k} className="flex flex-col gap-3 bg-nuit p-6">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-xs font-medium text-signal">0{i + 1}</span>
-                  <span className="font-mono text-xs font-medium tracking-[0.12em] text-sable/70">{a.k}</span>
+                  <span className="text-[13px] font-semibold tracking-[0.08em] text-sable">{a.k}</span>
                 </div>
-                <p className="m-0 text-base leading-[1.55] text-pretty">{a.v}</p>
+                <p className="m-0 text-[15px] leading-[1.55] text-pretty text-sable/85">{a.v}</p>
               </StaggerItem>
             ))}
           </Stagger>
@@ -85,7 +88,22 @@ export default async function Solution({ params }: P) {
         </Stagger>
       </section>
 
-      <section className="wrap pb-[clamp(56px,7vw,100px)]">
+      {/* Modes d'intervention (pitch deck : revenus par projet) */}
+      <section className="bg-white">
+        <div className="wrap flex flex-col gap-10 py-[clamp(56px,7vw,100px)]">
+          <SectionHead kicker={t.enK} title={t.enT} />
+          <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-4">
+            {t.enL.map((e, i) => (
+              <StaggerItem key={e.k} className={`flex min-h-[200px] flex-col justify-between gap-6 rounded-[18px] p-6 ${i === 0 ? "bg-foret text-sable" : "bg-sable text-nuit"}`}>
+                <span className={`font-mono text-xs font-medium tracking-[0.12em] ${i === 0 ? "text-signal" : "text-foret"}`}>{e.k}</span>
+                <p className="m-0 text-lg leading-[1.35] font-semibold text-pretty">{e.v}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="wrap py-[clamp(56px,7vw,100px)]">
         <ButtonLink href={href(locale, "contact")} variant="foret">
           {t.cta} →
         </ButtonLink>
