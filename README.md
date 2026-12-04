@@ -20,11 +20,11 @@ Chaque page existe en 3 langues : `/fr/…`, `/en/…` et `/wo/…`. Une adresse
 | Page | Adresse | Contenu |
 |---|---|---|
 | Accueil | `/fr` | Hero (photo en cercle, orbite), bandeau défilant « Capter · Transmettre · Alerter · Prouver », signification « saytu + mbay », le problème (photo et relevés d'exemple), comment ça marche (section épinglée en 4 étapes), pour qui (cartes empilées à la verticale), formulaire de contact |
-| Solution | `/fr/solution` | Les 4 étapes en détail et les 4 publics |
+| Solution | `/fr/solution` | Les 4 étapes en détail, la plateforme **AgriSens** (capteurs ESP32, passerelle, Wi-Fi / GSM / LoRa, tableau de bord) et le cas d'usage « irrigation pilotée depuis le téléphone » |
 | Terrain | `/fr/terrain` | Statut « en construction », photos de terrain, actualités |
-| Projets | `/fr/projets` | Les 3 projets avec leur statut, et le bouton « Proposer un site pilote » |
-| À propos | `/fr/a-propos` | Présentation et cofondateurs (Tidiane Sow, Ibrahima, Abdou Aziz Kandji) |
-| Contact | `/fr/contact` | Formulaire « Devenir partenaire » et partenaires (Africonnect+, Tau Ndaw Yi, UCAD) |
+| Projets | `/fr/projets` | 3 solutions déployables en pilote (kit de stockage connecté, stockage d'oignons, irrigation connectée et solaire), et le bouton « Proposer un site pilote » |
+| À propos | `/fr/a-propos` | Présentation, cofondateurs (Tidiane Sow, CEO · Ibrahima Fall, CTO · Abdou Aziz Kandji, CPO) et publication HAL `hal-05571878v1` (COC'2026, Université Iba Der Thiam de Thiès) |
+| Contact | `/fr/contact` | Formulaire « Devenir partenaire » et partenaires (Africonnect+, et Tau Ndaw Yi, l'incubateur de l'UCAD où SaytuMbay est incubé) |
 | Mentions légales | `/fr/mentions-legales` | Éditeur, hébergeur, propriété intellectuelle, données personnelles (loi n° 2008-12, CDP), cookies, droit sénégalais |
 | Investisseurs | `/fr/investisseurs` | Page **cachée** : absente du menu et non référencée par Google, accessible seulement par lien direct |
 | Erreur 404 | toute adresse inconnue | « Cette parcelle est introuvable », aux couleurs de la charte |
@@ -184,10 +184,9 @@ npm run lint && npm run typecheck   # vérifier le code
 
 - [ ] Vérifier le domaine `saytumbay.com` dans Resend, puis ajouter `CONTACT_FROM`.
 - [ ] Installer l'application Vercel sur GitHub `raptor12-sudo`, pour le déploiement automatique.
-- [ ] Ajouter les logos de Tau Ndaw Yi et de l'UCAD (affichés en texte pour l'instant).
+- [ ] Ajouter le logo de Tau Ndaw Yi (affiché en texte pour l'instant).
 - [ ] Remplacer les photos Unsplash par de vraies photos de terrain SaytuMbay.
-- [ ] Faire valider par l'équipe :
-  - les statuts des projets ;
-  - le directeur de la publication ;
-  - la durée de conservation des données (3 ans).
+- [ ] Faire valider par l'équipe la durée de conservation des données (3 ans).
+- [ ] Faire relire les textes en wolof. Les nouveaux contenus de la page Solution (AgriSens, irrigation) sont encore en français dans la version wolof.
+- [ ] Vérifier sur https://hal.science/hal-05571878v1 le titre et l'événement de la publication.
 - [ ] Changer la clé Resend, qui a été partagée dans une conversation.

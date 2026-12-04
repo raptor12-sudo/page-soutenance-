@@ -48,16 +48,13 @@ export default async function Contact({ params }: P) {
       <section className="bg-white">
         <div className="wrap flex flex-col gap-8 py-[clamp(56px,7vw,100px)]">
           <SectionHead kicker={t.partK} title={t.partT} titleClass="text-[clamp(28px,3.2vw,42px)] leading-[1.1]" />
-          <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-4">
+          <Stagger className="grid max-w-[820px] grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
             <StaggerItem className={card}>
               <Image src="/assets/partenaires/africonnect.webp" alt="Africonnect+" width={800} height={600} sizes="300px" className="h-auto max-h-full w-auto max-w-full object-contain" />
             </StaggerItem>
             <StaggerItem className={card}>
               <span className="text-xl leading-[1.2] font-bold text-nuit">Tau Ndaw Yi</span>
               <span className="font-mono text-[13px] text-ardoise">{t.incub}</span>
-            </StaggerItem>
-            <StaggerItem className={card}>
-              <span className="text-xl leading-[1.2] font-bold text-nuit">UCAD</span>
             </StaggerItem>
           </Stagger>
         </div>
