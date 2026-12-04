@@ -1,7 +1,12 @@
 "use client";
 
 import { motion, MotionConfig, type Variants } from "motion/react";
+import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
+
+/** Instance du défilement fluide, accessible pour la mettre en pause (menu mobile ouvert). */
+export const smoothScroll: { lenis: Lenis | null } = { lenis: null };
 
 const ease = [0.2, 0.7, 0.2, 1] as const;
 
@@ -84,6 +89,24 @@ export function StaggerItem({ children, className, as = "div" }: { children: Rea
 
 /** Anime les images selon la position du curseur (variables CSS --mx / --my). */
 export function MotionProvider({ children }: { children: ReactNode }) {
+  const path = usePathname();
+
+  // Défilement fluide (Lenis) : rend le scroll scrubbing plus doux. Désactivé si « réduire les animations ».
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -90 }, autoRaf: true });
+    smoothScroll.lenis = lenis;
+    return () => {
+      lenis.destroy();
+      smoothScroll.lenis = null;
+    };
+  }, []);
+
+  // Nouvelle page : on repart du haut, sans glissement.
+  useEffect(() => {
+    if (!location.hash) smoothScroll.lenis?.scrollTo(0, { immediate: true });
+  }, [path]);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(pointer: fine)").matches) return;

@@ -4,7 +4,7 @@ import type { Dict } from "@/i18n/dictionaries";
 import { photos } from "@/lib/content";
 import { Reveal, Stagger, StaggerItem } from "../motion";
 import { Photo } from "../Photo";
-import { HowScrub, Scrub } from "../scrub";
+import { ForWhoStack, HowScrub, Scrub } from "../scrub";
 import { Dot, SectionHead } from "../ui";
 
 /** Bandeau défilant : Capter · Transmettre · Alerter · Prouver */
@@ -135,9 +135,10 @@ export function ForWhoCards({ t }: { t: Dict }) {
 
 export function ForWho({ t }: { t: Dict }) {
   return (
-    <section className="wrap flex flex-col gap-10 py-[clamp(64px,8vw,110px)]">
-      <SectionHead kicker={t.forK} title={t.forT} />
-      <ForWhoCards t={t} />
-    </section>
+    <ForWhoStack
+      kicker={t.forK}
+      title={t.forT}
+      items={t.forL.map((f, i) => ({ ...f, photo: photos.pourQui[i], alt: t.forPh[i] }))}
+    />
   );
 }

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { href, locales, navKeys, routes, type Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
+import { smoothScroll } from "./motion";
 import { ScrollProgress } from "./scrub";
 
 /** Remplace le segment de langue dans le chemin courant. */
@@ -70,6 +71,8 @@ export function Header({ locale, t }: { locale: Locale; t: Dict }) {
   }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) smoothScroll.lenis?.stop();
+    else smoothScroll.lenis?.start();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

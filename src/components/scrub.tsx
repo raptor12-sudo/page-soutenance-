@@ -1,8 +1,24 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { unsplashProfile, type Photo as PhotoT } from "@/lib/content";
+
+/** Image plein cadre + crédit Unsplash, sans animation propre (le parent l'anime). */
+function PhotoLite({ photo, alt }: { photo: PhotoT; alt: string }) {
+  return (
+    <div className="absolute inset-0 bg-lin">
+      <Image src={photo.src} alt={alt} fill sizes="(max-width: 560px) 100vw, 400px" className="object-cover" />
+      {photo.credit && (
+        <a href={unsplashProfile(photo.credit.handle)} target="_blank" rel="noopener" className="absolute bottom-[10%] left-1.5 z-10 rounded bg-nuit/55 px-1.5 py-0.5 font-mono text-[10px] leading-4 text-sable/90 no-underline backdrop-blur-sm">
+          Photo {photo.credit.name} · Unsplash
+        </a>
+      )}
+    </div>
+  );
+}
 
 /**
  * Scroll scrubbing : les animations suivent la position du défilement
@@ -157,6 +173,90 @@ export function HowScrub({
             {moreLabel} →
           </Link>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* « Pour qui » : défilement vertical, cartes qui s'empilent           */
+/* ------------------------------------------------------------------ */
+
+type ForItem = { n: string; t: string; d: string; photo: PhotoT; alt: string };
+
+function StackCard({ item, i, total, progress }: { item: ForItem; i: number; total: number; progress: MotionValue<number> }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  // La carte rétrécit et s'assombrit à mesure que les suivantes viennent se poser dessus.
+  const scale = useTransform(progress, [i / total, 1], [1, 1 - (total - 1 - i) * 0.05]);
+  const shade = useTransform(progress, [i / total, 1], [0, (total - 1 - i) * 0.06]);
+  // La photo défile verticalement à l'intérieur de sa carte.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-14%", "0%"]);
+  return (
+    <div ref={ref} className="sticky" style={{ top: `calc(96px + ${i * 26}px)` }}>
+      <motion.article
+        style={reduce ? undefined : { scale }}
+        className="relative flex origin-top flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_30px_60px_-40px_rgba(11,46,36,.55)] min-[560px]:min-h-[300px] min-[560px]:flex-row"
+      >
+        <div className="relative h-[220px] flex-none overflow-hidden min-[560px]:h-auto min-[560px]:w-[44%]">
+          <motion.div style={reduce ? undefined : { y: imgY }} className="absolute inset-x-0 -top-[2%] h-[118%]">
+            <PhotoLite photo={item.photo} alt={item.alt} />
+          </motion.div>
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-6 p-[clamp(22px,3vw,36px)]">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[13px] font-medium text-signal">{item.n}</span>
+            <span aria-hidden className="size-2.5 rounded-full bg-foret" />
+          </div>
+          <div className="flex flex-col gap-3">
+            <h3 className="m-0 text-[clamp(22px,2.2vw,30px)] leading-[1.15] font-bold tracking-[-0.01em] text-nuit">{item.t}</h3>
+            <p className="m-0 max-w-[420px] text-base leading-[1.55] text-pretty text-ardoise">{item.d}</p>
+          </div>
+        </div>
+        {!reduce && <motion.div aria-hidden style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-nuit" />}
+      </motion.article>
+    </div>
+  );
+}
+
+export function ForWhoStack({ kicker, title, items }: { kicker: string; title: string; items: ForItem[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 30%", "end end"] });
+  const p = useSmooth(scrollYProgress);
+  const rail = useTransform(p, [0, 0.85], [0, 1]);
+  const [active, setActive] = useState(0);
+  useMotionValueEvent(p, "change", (v) => setActive(Math.min(items.length - 1, Math.max(0, Math.round(v * (items.length - 1))))));
+
+  return (
+    <section className="wrap grid gap-x-[clamp(32px,5vw,80px)] gap-y-10 py-[clamp(64px,8vw,110px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="flex flex-col gap-[14px]">
+          <div className="kicker text-foret">{kicker}</div>
+          <h2 className="m-0 text-[clamp(30px,3.6vw,48px)] leading-[1.1] font-bold text-balance">{title}</h2>
+        </div>
+        <div className="mt-10 hidden gap-6 lg:flex">
+          <div className="relative w-0.5 bg-pierre" style={{ height: 220 }}>
+            <motion.div style={{ scaleY: reduce ? 1 : rail }} className="absolute inset-0 origin-top bg-signal" />
+          </div>
+          <ol className="m-0 flex list-none flex-col justify-between p-0" style={{ height: 220 }}>
+            {items.map((it, i) => (
+              <li
+                key={it.n}
+                className={`flex items-center gap-3 text-[15px] transition-all duration-500 ${i === active || reduce ? "font-semibold text-nuit" : "text-ardoise/70"}`}
+              >
+                <span className={`font-mono text-xs ${i <= active ? "text-signal" : "text-ardoise/60"}`}>{it.n}</span>
+                {it.t}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <div ref={ref} className="flex flex-col gap-[16vh] pb-[6vh]">
+        {items.map((it, i) => (
+          <StackCard key={it.n} item={it} i={i} total={items.length} progress={reduce ? scrollYProgress : p} />
+        ))}
       </div>
     </section>
   );

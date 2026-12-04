@@ -90,6 +90,21 @@
   }
 }
 
+/* Lenis (défilement fluide) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
 /* Parallaxe souris : --mx / --my sont posés sur <html> par <MouseParallax/> */
 .parallax {
   translate: var(--mx, 0px) var(--my, 0px);
