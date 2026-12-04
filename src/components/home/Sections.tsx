@@ -143,7 +143,7 @@ export function ForWho({ t }: { t: Dict }) {
   );
 }
 
-/** AgriSens, présenté comme un service : 6 étapes de l'étude à la maintenance. */
+/** Services SaytuMbay (de l'étude à la maintenance) et mise en avant de la solution AgriSens. */
 export function AgriSensService({ locale, t }: { locale: Locale; t: Dict }) {
   return (
     <section className="relative overflow-hidden bg-foret text-sable">
@@ -151,30 +151,49 @@ export function AgriSensService({ locale, t }: { locale: Locale; t: Dict }) {
         <span />
       </Scrub>
       <div className="wrap relative flex flex-col gap-12 py-[clamp(64px,8vw,110px)]">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <div className="flex max-w-[680px] flex-col gap-5">
-            <SectionHead kicker={t.agK} title={t.agT} kickerClass="text-signal" />
-            <Reveal as="p" delay={0.2} className="m-0 text-[17px] leading-[1.6] text-pretty text-sable/85">
-              {t.agX}
-            </Reveal>
-          </div>
-          <Reveal delay={0.3}>
-            <ButtonLink href={`${href(locale, "solution")}#agrisens`}>{t.agCta} →</ButtonLink>
+        <div className="flex max-w-[720px] flex-col gap-5">
+          <SectionHead kicker={t.svK} title={t.svT} kickerClass="text-signal" />
+          <Reveal as="p" delay={0.2} className="m-0 text-[17px] leading-[1.6] text-pretty text-sable/85">
+            {t.svX}
           </Reveal>
         </div>
         <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-0.5 bg-sable/20" step={0.08}>
-          {t.agL.map((a, i) => (
+          {t.svL.map((a, i) => (
             <StaggerItem key={a.k} className="flex flex-col gap-3 bg-foret p-6">
               <div className="flex items-center gap-3">
                 <span className="flex size-9 items-center justify-center rounded-full border-[1.5px] border-sable font-mono text-xs">0{i + 1}</span>
                 <span className="h-px flex-1 bg-sable/25" />
-                {i === t.agL.length - 1 && <Dot />}
+                {i === t.svL.length - 1 && <Dot />}
               </div>
               <h3 className="m-0 text-[15px] font-bold tracking-[0.06em]">{a.k}</h3>
               <p className="m-0 text-[15px] leading-[1.55] text-pretty text-sable/80">{a.v}</p>
             </StaggerItem>
           ))}
         </Stagger>
+
+        {/* AgriSens : la solution */}
+        <Reveal className="relative grid gap-8 overflow-hidden rounded-[24px] bg-sable p-[clamp(24px,4vw,48px)] text-nuit lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+          <div aria-hidden className="pointer-events-none absolute -right-16 -bottom-16 size-56 rounded-full border-2 border-signal" />
+          <div className="relative flex flex-col gap-4">
+            <span className="kicker text-signal">{t.agK}</span>
+            <h3 className="m-0 text-[clamp(26px,3vw,40px)] leading-[1.1] font-bold tracking-[-0.02em] text-balance">{t.agT}</h3>
+            <p className="m-0 text-base leading-[1.6] text-pretty text-encre">{t.agX}</p>
+            <ButtonLink href={`${href(locale, "solution")}#agrisens`} variant="foret" className="mt-2 self-start">
+              {t.svCta} →
+            </ButtonLink>
+          </div>
+          <ul className="relative m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
+            {t.agL.map((b) => (
+              <li key={b.k} className="flex flex-col gap-2 rounded-[16px] bg-white p-5">
+                <span className="flex items-center gap-2 font-mono text-xs font-medium tracking-[0.1em] text-foret">
+                  <span aria-hidden className="size-2 rotate-45 bg-signal" />
+                  {b.k}
+                </span>
+                <span className="text-[15px] leading-[1.5] text-pretty">{b.v}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

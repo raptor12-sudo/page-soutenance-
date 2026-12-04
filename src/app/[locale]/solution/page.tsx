@@ -57,9 +57,6 @@ export default async function Solution({ params }: P) {
             <Reveal as="p" delay={0.2} className="m-0 max-w-[520px] text-[17px] leading-[1.6] text-pretty text-sable/85">
               {t.agX}
             </Reveal>
-            <Reveal as="p" delay={0.3} className="m-0 max-w-[520px] border-l-2 border-signal pl-4 font-mono text-[13px] leading-[1.6] text-sable/70">
-              {t.agTech}
-            </Reveal>
           </div>
           <Stagger className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-0.5 self-start bg-sable/15">
             {t.agL.map((a, i) => (
@@ -75,14 +72,22 @@ export default async function Solution({ params }: P) {
         </div>
       </section>
 
-      {/* Cas d'usage : irrigation */}
-      <section className="wrap grid gap-10 py-[clamp(56px,7vw,100px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
-        <SectionHead kicker={t.irK} title={t.irT} />
-        <Stagger className="m-0 flex flex-col border-t-2 border-nuit" step={0.08}>
-          {t.irL.map((x) => (
-            <StaggerItem key={x} className="flex items-center gap-4 border-b border-pierre py-4 text-lg font-semibold">
-              <span aria-hidden className="size-2.5 shrink-0 rotate-45 bg-foret" />
-              {x}
+      {/* Services SaytuMbay */}
+      <section className="wrap flex flex-col gap-10 py-[clamp(56px,7vw,100px)]">
+        <div className="flex max-w-[760px] flex-col gap-5">
+          <SectionHead kicker={t.svK} title={t.svT} />
+          <Reveal as="p" delay={0.2} className="m-0 text-[17px] leading-[1.6] text-pretty text-encre">
+            {t.svX}
+          </Reveal>
+        </div>
+        <Stagger className="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-10 border-t-2 border-nuit" step={0.06}>
+          {t.svL.map((x, i) => (
+            <StaggerItem key={x.k} className="grid grid-cols-[44px_minmax(0,1fr)] gap-3 border-b border-pierre py-5">
+              <span className="font-mono text-[13px] font-medium text-signal">0{i + 1}</span>
+              <div className="flex flex-col gap-1">
+                <h3 className="m-0 text-base font-bold tracking-[0.04em]">{x.k}</h3>
+                <p className="m-0 text-[15px] leading-[1.55] text-ardoise">{x.v}</p>
+              </div>
             </StaggerItem>
           ))}
         </Stagger>
