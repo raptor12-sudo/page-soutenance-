@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import { contactTypesFr, type Dict } from "@/i18n/dictionaries";
+import { contact as co } from "@/lib/content";
 
 const field =
   "h-[52px] w-full rounded-md border border-nuit/25 bg-white px-4 text-base text-nuit outline-none focus:border-foret focus:ring-2 focus:ring-foret/15 aria-[invalid=true]:border-critique";
@@ -16,12 +17,26 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict }) {
   const [f, setF] = useState({ nom: "", org: "", contact: "", msg: "", website: "" });
   const [err, setErr] = useState<{ field?: "nom" | "contact"; text: string } | null>(null);
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [fallback, setFallback] = useState(false);
   const id = useId();
 
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setF((s) => ({ ...s, [k]: e.target.value }));
     setErr(null);
+    setFallback(false);
   };
+
+  const summary = [
+    `${t.fNom} : ${f.nom}`,
+    f.org && `${t.fOrg} : ${f.org}`,
+    type != null && `${t.fType} ${t.types[type]}`,
+    `${t.fContact} : ${f.contact}`,
+    f.msg && `\n${f.msg}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const waHref = `https://wa.me/${co.phone.replace("+", "")}?text=${encodeURIComponent(`SaytuMbay — ${summary}`)}`;
+  const mailHref = `mailto:${co.email}?subject=${encodeURIComponent(`Contact site · ${f.nom}`)}&body=${encodeURIComponent(summary)}`;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -38,7 +53,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict }) {
       if (!r.ok) throw new Error(String(r.status));
       setState("sent");
     } catch {
-      setErr({ text: t.eNet });
+      setFallback(true);
       setState("idle");
     }
   }
@@ -88,6 +103,20 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict }) {
             {err?.text}
           </div>
 
+          {fallback && (
+            <div role="alert" className="flex flex-col gap-3 rounded-md border border-signal/60 bg-signal/10 p-4">
+              <p className="m-0 text-sm leading-normal text-nuit">{t.fFail}</p>
+              <div className="flex flex-wrap gap-2">
+                <a href={waHref} target="_blank" rel="noopener" className="btn inline-flex min-h-11 items-center rounded-[22px] bg-[#25D366] px-4 text-sm font-bold text-nuit no-underline hover:bg-nuit hover:text-sable">
+                  {t.fWa}
+                </a>
+                <a href={mailHref} className="btn inline-flex min-h-11 items-center rounded-[22px] border-[1.5px] border-nuit px-4 text-sm font-bold text-nuit no-underline hover:bg-nuit hover:text-sable">
+                  {t.fMail}
+                </a>
+              </div>
+            </div>
+          )}
+
           <button
             type="submit"
             disabled={state === "sending"}
@@ -95,7 +124,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict }) {
           >
             {state === "sending" ? t.fSending : t.fSend}
           </button>
-          <p className="m-0 text-xs leading-normal text-ardoise">{t.fNote}</p>
+          <p className="m-0 text-xs leading-normal text-ardoise">{t.fNote} <a href={`/${locale}/mentions-legales#donnees`} className="text-ardoise">{t.fPrivacy}</a></p>
         </motion.form>
       ) : (
         <motion.div

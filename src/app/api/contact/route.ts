@@ -76,7 +76,10 @@ export async function POST(req: Request) {
   const results = await Promise.allSettled(jobs);
   const delivered = results.some((r) => r.status === "fulfilled" && r.value.ok);
   if (!delivered) {
-    console.error("[contact] échec de livraison", results);
+    const details = await Promise.all(
+      results.map(async (r) => (r.status === "rejected" ? String(r.reason) : `${r.value.status} ${await r.value.text().catch(() => "")}`)),
+    );
+    console.error("[contact] échec de livraison :", details.join(" | "));
     return NextResponse.json({ ok: false, error: "delivery" }, { status: 502 });
   }
   return NextResponse.json({ ok: true });

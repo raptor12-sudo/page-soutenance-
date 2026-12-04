@@ -47,7 +47,8 @@ export const contact = {
   email: "contact@saytumbay.com",
   phone: "+221770889408",
   phoneLabel: "+221 77 088 94 08",
-  city: "Dakar · Sénégal",
+  city: "Dakar, Sénégal",
+  mapUrl: "https://www.google.com/maps/place/Dakar,+S%C3%A9n%C3%A9gal",
   site: "saytumbay.com",
 };
 

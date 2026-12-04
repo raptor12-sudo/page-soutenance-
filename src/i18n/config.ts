@@ -16,6 +16,7 @@ export const routes = {
   equipe: "/a-propos",
   investisseurs: "/investisseurs",
   contact: "/contact",
+  mentions: "/mentions-legales",
 } as const;
 export type RouteKey = keyof typeof routes;
 

@@ -39,7 +39,10 @@ export function Footer({ locale, t }: { locale: Locale; t: Dict }) {
             <a href={`tel:${contact.phone}`} className="leading-[1.4] text-nuit no-underline hover:text-signal">
               {contact.phoneLabel}
             </a>
-            <span className="leading-[1.4]">{contact.city}</span>
+            <a href={contact.mapUrl} target="_blank" rel="noopener" className="flex items-start gap-2 leading-[1.4] text-nuit no-underline hover:text-signal">
+              <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="mt-0.5 shrink-0 text-signal"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
+              <span><span className="sr-only">{t.fAddr} : </span>{contact.city}</span>
+            </a>
             <span className="leading-[1.4] text-foret">{contact.site}</span>
           </address>
 
@@ -65,7 +68,11 @@ export function Footer({ locale, t }: { locale: Locale; t: Dict }) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-pierre pt-5 font-mono text-xs leading-normal text-ardoise">
-          <span>© {new Date().getFullYear()} SaytuMbay · NINEA [à compléter] · RCCM [à compléter]</span>
+          <span>© {new Date().getFullYear()} SaytuMbay · Dakar, Sénégal</span>
+          <span className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href={href(locale, "mentions")} className="text-ardoise hover:text-signal">{t.fLegal}</Link>
+            <Link href={`${href(locale, "mentions")}#donnees`} className="text-ardoise hover:text-signal">{t.fPrivacy}</Link>
+          </span>
           <span className="basis-full">
             {t.fPhotos} :{" "}
             {footerCredits.map((c, i) => (
